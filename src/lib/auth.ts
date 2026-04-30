@@ -1,0 +1,36 @@
+import { betterAuth } from "better-auth";
+import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { nextCookies } from "better-auth/next-js";
+
+import { getDb, getMongoClient } from "@/lib/mongodb";
+
+const hasGoogleCredentials = Boolean(
+  process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
+);
+
+export const auth = betterAuth({
+  appName: "E-Library",
+  baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+  secret:
+    process.env.BETTER_AUTH_SECRET ??
+    "dev-secret-change-me-before-production",
+  database: mongodbAdapter(getDb(), {
+    client: getMongoClient(),
+  }),
+  emailAndPassword: {
+    enabled: true,
+    autoSignIn: false,
+  },
+  socialProviders: hasGoogleCredentials
+    ? {
+        google: {
+          clientId: process.env.GOOGLE_CLIENT_ID as string,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+          prompt: "select_account",
+        },
+      }
+    : {},
+  plugins: [nextCookies()],
+});
+
+export type AuthSession = typeof auth.$Infer.Session;
