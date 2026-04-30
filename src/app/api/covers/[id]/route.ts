@@ -33,7 +33,7 @@ export async function GET(
     });
   }
 
-  const colors = palette[book.category];
+  const colors = palette[book.category as keyof typeof palette] ?? palette.Tech;
   const titleLines = book.title.match(/.{1,18}(\s|$)/g) ?? [book.title];
 
   const svg = `

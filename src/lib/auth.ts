@@ -10,9 +10,12 @@ const hasGoogleCredentials = Boolean(
 
 export const auth = betterAuth({
   appName: "E-Library",
-  baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+  baseURL:
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000",
   secret:
-    process.env.BETTER_AUTH_SECRET ??
+    process.env.BETTER_AUTH_SECRET ||
     "dev-secret-change-me-before-production",
   database: mongodbAdapter(getDb(), {
     client: getMongoClient(),
