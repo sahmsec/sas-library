@@ -4,7 +4,7 @@ A seamless and modern digital library experience built with Next.js, Better Auth
 
 ## Live URL
 
-Deployment is prepared for Vercel, but a public production URL is still pending because this environment does not include the required MongoDB and Google OAuth secrets.
+Deployment is prepared for Vercel, but a public production URL is still pending because Google OAuth credentials have not been added in this environment yet.
 
 ## Purpose
 
@@ -43,13 +43,14 @@ Create a `.env.local` file using the values from `.env.example`.
 
 ```env
 MONGODB_URI=
+AUTH_DB_URI=
 MONGODB_DB_NAME=
 BETTER_AUTH_URL=http://localhost:3000
 BETTER_AUTH_SECRET=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true
+NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=false
 ```
 
 ## Local Setup
@@ -69,4 +70,4 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Deployment Note
 
-The codebase is ready for Vercel deployment and route reloads work natively because this is a Next.js App Router application. To publish it fully, add the MongoDB, Better Auth, and Google OAuth environment variables in Vercel first, then deploy.
+The codebase is ready for Vercel deployment and route reloads work natively because this is a Next.js App Router application. To publish it fully, add the MongoDB, Better Auth, and Google OAuth environment variables in Vercel first, then deploy. The app accepts either `MONGODB_URI` or `AUTH_DB_URI` for the Mongo connection string.

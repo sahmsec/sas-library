@@ -1,7 +1,9 @@
 import { Db, type Document, MongoClient } from "mongodb";
 
 const mongoUri =
-  process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/e-library";
+  process.env.MONGODB_URI ??
+  process.env.AUTH_DB_URI ??
+  "mongodb://127.0.0.1:27017/e-library";
 const databaseName = process.env.MONGODB_DB_NAME ?? "e-library";
 
 let client: MongoClient | null = null;
