@@ -21,9 +21,9 @@ export function BookCard({
           src={book.image_url}
           alt={`${book.title} cover`}
           width={600}
-          height={900}
-          className={`w-full object-cover transition duration-500 hover:scale-[1.03] ${
-            compact ? "h-72" : "h-80"
+          height={400}
+          className={`w-full object-cover object-top transition duration-500 hover:scale-[1.03] ${
+            compact ? "h-40" : "h-48"
           }`}
         />
         <span className="badge absolute left-5 top-5 border-none bg-white/85 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.28em] text-library-ink">
